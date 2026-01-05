@@ -1,0 +1,49 @@
+# Claude Failover Gateway Configuration
+# ======================================
+
+# Active provider: openai | gemini | ollama | openrouter
+provider: openai
+
+# Model mapping - maps Anthropic model names to provider models
+# When Claude Code requests a specific model, it gets mapped here
+models:
+  # Map Claude models to OpenAI equivalents
+  claude-sonnet-4-20250514: gpt-4o
+  claude-opus-4-5-20251101: gpt-4-turbo
+  claude-3-5-haiku-20241022: gpt-4o-mini
+  claude-3-5-sonnet-20241022: gpt-4o
+
+  # Aliases
+  sonnet: gpt-4o
+  opus: gpt-4-turbo
+  haiku: gpt-4o-mini
+
+  # Default model if no mapping found
+  default: gpt-4o
+
+# Provider-specific settings
+providers:
+  openai:
+    # API key loaded from OPENAI_API_KEY env var
+    baseUrl: https://api.openai.com/v1
+
+  gemini:
+    # API key loaded from GEMINI_API_KEY env var
+    # Default model for Gemini
+    model: gemini-1.5-pro
+
+  ollama:
+    baseUrl: http://localhost:11434
+    # Default local model
+    model: llama3.2
+
+  openrouter:
+    baseUrl: https://openrouter.ai/api/v1
+    # API key loaded from OPENROUTER_API_KEY env var
+    # Default model via OpenRouter
+    model: anthropic/claude-3.5-sonnet
+
+# Server settings
+server:
+  port: 8080
+  host: localhost
